@@ -1,0 +1,11 @@
+[package]
+name = "backend"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+chip-a = []
+chip-b = []
+
+[workspace]
+resolver = "3"

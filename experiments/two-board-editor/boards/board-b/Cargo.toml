@@ -1,0 +1,10 @@
+[package]
+name = "board-b"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+backend = { path = "../../backend", features = ["chip-b"] }
+
+[workspace]
+resolver = "3"

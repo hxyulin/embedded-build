@@ -25,3 +25,6 @@ on `PATH`.
 For boards that require different features of the same dependency, invoke Cargo
 separately for each board. If the boards live in different workspaces, run each
 command from its workspace directory so Cargo loads that directory's configuration.
+
+See the [two-board editor experiment](experiments/two-board-editor/README.md) for
+a Cargo-derived rust-analyzer project spanning two independent workspaces.

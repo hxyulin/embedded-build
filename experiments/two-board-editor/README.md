@@ -10,7 +10,9 @@ Use Python 3 and one Rust toolchain with rust-analyzer, Rust sources, and the AR
 ```sh
 rustup component add rust-src rust-analyzer
 rustup target add thumbv7em-none-eabihf
-python3 generate.py
+cargo install --locked --path ../..
+embedded-build project thumbv7em-none-eabihf boards/board-a \
+    thumbv7em-none-eabihf boards/board-b > rust-project.json
 python3 probe.py
 ```
 
@@ -22,6 +24,5 @@ With rust-analyzer 1.100.0, both board lookups passed. The shared file used chip
 the chip A graph came first and chip B when the graph order was reversed. Board-root
 navigation still resolved to the correct generated files in both orders.
 
-The exporter is specific to this fixture. It models library targets with one instance of each
-package per workspace. It does not route save-time checks or cover host tests, hardware tests,
-or proc macros. Run the generator again after changing the build inputs.
+The probe covers board-root navigation and the context selected in shared code.
+Save-time diagnostics, host tests and hardware tests are outside this probe.
